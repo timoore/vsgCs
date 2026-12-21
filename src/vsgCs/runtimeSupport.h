@@ -31,6 +31,7 @@ SOFTWARE.
 
 #include <Cesium3DTilesSelection/Tile.h>
 #include <CesiumUtility/IntrusivePointer.h>
+#include <CesiumImage/ImageAsset.h>
 
 #include "vsgCs/Export.h"
 
@@ -167,7 +168,7 @@ namespace vsgCs
      */
     struct GltfImagePtr
     {
-        CesiumGltf::ImageAsset* pImage;
+        CesiumImage::ImageAsset* pImage;
     };
 
     /**
@@ -196,7 +197,7 @@ namespace vsgCs
      * This returns vsg::Data because the vsg::Array2D template class does not have a more specific
      * superclass.
      */
-    vsg::ref_ptr<vsg::Data> VSGCS_EXPORT loadImage(CesiumUtility::IntrusivePointer<CesiumGltf::ImageAsset> image, bool useMipMaps, bool sRGB);
+    vsg::ref_ptr<vsg::Data> VSGCS_EXPORT loadImage(CesiumUtility::IntrusivePointer<CesiumImage::ImageAsset> image, bool useMipMaps, bool sRGB);
 
     int samplerLOD(const vsg::ref_ptr<vsg::Data>& data, bool generateMipMaps);
 

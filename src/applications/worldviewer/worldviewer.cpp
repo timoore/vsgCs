@@ -38,7 +38,7 @@ SOFTWARE.
 
 #include <vsgImGui/RenderImGui.h>
 #include <vsgImGui/SendEventsToImGui.h>
-#include <imgui.h>
+//#include <imgui.h>
 
 #include <gsl/util>
 

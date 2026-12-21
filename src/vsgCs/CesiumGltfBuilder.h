@@ -28,6 +28,8 @@ SOFTWARE.
 
 #include <CesiumGltf/Model.h>
 #include <Cesium3DTilesSelection/Tile.h>
+#include <CesiumImage/ImageAsset.h>
+
 #include <glm/gtc/type_ptr.hpp>
 #include <vsg/core/ref_ptr.h>
 #include <vsg/io/Options.h>
@@ -78,7 +80,7 @@ namespace vsgCs
                                          const CreateModelOptions& options);
         AttachTileDataResult attachTileData(Cesium3DTilesSelection::Tile& tile,
                                             const vsg::ref_ptr<vsg::Node>& node);
-        vsg::ref_ptr<vsg::ImageInfo> loadTexture(CesiumGltf::ImageAsset& image,
+        vsg::ref_ptr<vsg::ImageInfo> loadTexture(CesiumImage::ImageAsset& image,
                                                  VkSamplerAddressMode addressX,
                                                  VkSamplerAddressMode addressY,
                                                  VkFilter minFilter,

@@ -32,6 +32,7 @@ SOFTWARE.
 #include <CesiumGltfContent/GltfUtilities.h>
 #include <Cesium3DTilesSelection/Tile.h>
 #include <CesiumAsync/AsyncSystem.h>
+#include <CesiumImage/Ktx2TranscodeTargets.h>
 
 #include <gsl/util>
 
@@ -210,7 +211,7 @@ void vsgResourcePreparer::free(Cesium3DTilesSelection::Tile&,
 }
 
 void*
-vsgResourcePreparer::prepareRasterInLoadThread(CesiumGltf::ImageAsset& image,
+vsgResourcePreparer::prepareRasterInLoadThread(CesiumImage::ImageAsset& image,
                                                const std::any& rendererOptions)
 {
     VSGCS_ZONESCOPED;

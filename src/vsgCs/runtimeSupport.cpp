@@ -29,12 +29,13 @@ SOFTWARE.
 #include "runtimeSupport.h"
 #include "RuntimeEnvironment.h"
 
-#include <Cesium3DTilesContent/registerAllTileContentTypes.h>
-#include <Cesium3DTilesSelection/BoundingVolume.h>
+#include <CesiumGltfConverters/registerAllConverterTypes.h>
+#include <Cesium3DTiles/BoundingVolume.h>
 #include <Cesium3DTilesSelection/Tile.h>
 #include <CesiumAsync/IAssetResponse.h>
 #include <CesiumGeometry/OrientedBoundingBox.h>
-#include <CesiumGltfReader/ImageDecoder.h>
+#include <CesiumImage/ImageDecoder.h>
+#include <CesiumImage/ImageAsset.h>
 
 #include <vsg/core/Allocator.h>
 
@@ -48,12 +49,13 @@ SOFTWARE.
 namespace vsgCs
 {
     using namespace Cesium3DTilesSelection;
+    using namespace Cesium3DTiles;
 
     OPENSSL_INIT_SETTINGS* opensslSettings = nullptr;
 
     void startup()
     {
-        Cesium3DTilesContent::registerAllTileContentTypes();
+        CesiumGltfConverters::registerAllConverterTypes();
     }
 
     void shutdown()
@@ -195,8 +197,8 @@ namespace vsgCs
                                            VkFilter maxFilter)
     {
         auto env = RuntimeEnvironment::get();
-        CesiumGltfReader::ImageReaderResult result
-            = CesiumGltfReader::ImageDecoder::readImage(data, env->features.ktx2TranscodeTargets);
+        CesiumImage::ImageReaderResult result
+            = CesiumImage::ImageDecoder::readImage(data, env->features.ktx2TranscodeTargets);
         if (!result.pImage)
         {
             vsg::warn("Could not read image data :");
@@ -308,9 +310,10 @@ namespace vsgCs
 
 namespace
 {
-    VkFormat cesiumToVk(const CesiumGltf::ImageAsset& image, bool sRGB)
+    VkFormat cesiumToVk(const CesiumImage::ImageAsset& image, bool sRGB)
     {
         using namespace CesiumGltf;
+        using namespace CesiumImage;
         auto chooseSRGB = [sRGB](VkFormat sRGBFormat, VkFormat normFormat)
         {
             return sRGB ? sRGBFormat : normFormat;
@@ -451,7 +454,7 @@ namespace
         }
     }
 
-    void rgbExpand(CesiumGltf::ImageAsset& image, void* destData)
+    void rgbExpand(CesiumImage::ImageAsset& image, void* destData)
     {
         VSGCS_ZONESCOPED;
         auto* pDest = static_cast<uint8_t*>(destData);
@@ -470,7 +473,7 @@ namespace
 namespace vsgCs
 {
 
-vsg::ref_ptr<vsg::Data> loadImage(CesiumUtility::IntrusivePointer<CesiumGltf::ImageAsset> image, bool useMipMaps, bool sRGB)
+vsg::ref_ptr<vsg::Data> loadImage(CesiumUtility::IntrusivePointer<CesiumImage::ImageAsset> image, bool useMipMaps, bool sRGB)
 {
     VSGCS_ZONESCOPED;
     if (image->pixelData.empty() || image->width == 0 || image->height == 0)
@@ -517,7 +520,7 @@ vsg::ref_ptr<vsg::Data> loadImage(CesiumUtility::IntrusivePointer<CesiumGltf::Im
     {
         props.allocatorType = vsg::ALLOCATOR_TYPE_NO_DELETE;
         result = makeArray(image->width, image->height, props, image->pixelData.data());
-        result->setObject("cesiumObject", IntrusivePointerContainer<CesiumGltf::ImageAsset>::create(image));;
+        result->setObject("cesiumObject", IntrusivePointerContainer<CesiumImage::ImageAsset>::create(image));;
     }
     return result;
 }

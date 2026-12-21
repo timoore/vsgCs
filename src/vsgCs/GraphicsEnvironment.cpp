@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 </editor-fold> */
+#include <vsg/state/DefineMap.h>
 
 #include "GraphicsEnvironment.h"
 #include "pbr.h"
@@ -67,7 +68,7 @@ GraphicsEnvironment::GraphicsEnvironment(const vsg::ref_ptr<vsg::Options> &vsgOp
       device(in_device),
       defaultTexture(makeDefaultTexture())
 {
-    std::set<std::string> shaderDefines;
+    vsg::DefineMap shaderDefines;
     shaderDefines.insert({"VSG_TWO_SIDED_LIGHTING", "VSGCS_OVERLAY_MAPS", "VSGCS_LOD_FADE"});
     // We only care about the layout of the first three descriptor sets. All the model-specific
     // descriptors are in the fourth set, so we can get the layout for a "generic" shader and use it
