@@ -36,6 +36,7 @@ SOFTWARE.
 #include <CesiumAsync/CachingAssetAccessor.h>
 #include <CesiumAsync/SqliteCache.h>
 #include <CesiumCurl/CurlAssetAccessor.h>
+#include <CesiumImage/Ktx2TranscodeTargets.h>
 
 #include <curl/curl.h>
 #include <spdlog/spdlog.h>
@@ -291,7 +292,7 @@ DeviceFeatures RuntimeEnvironment::prepareFeaturesAndExtensions(const vsg::ref_p
             traits->deviceExtensionNames.push_back(VK_IMG_FORMAT_PVRTC_EXTENSION_NAME);
         }
     }
-    CesiumGltf::SupportedGpuCompressedPixelFormats supportedFormats;
+    CesiumImage::SupportedGpuCompressedPixelFormats supportedFormats;
     if (features.textureCompressionETC2)
     {
         supportedFormats.ETC1_RGB = true;
@@ -315,7 +316,7 @@ DeviceFeatures RuntimeEnvironment::prepareFeaturesAndExtensions(const vsg::ref_p
     {
         supportedFormats.PVRTC2_4_RGBA = true;
     }
-    features.ktx2TranscodeTargets = CesiumGltf::Ktx2TranscodeTargets(supportedFormats, false);
+    features.ktx2TranscodeTargets = CesiumImage::Ktx2TranscodeTargets(supportedFormats, false);
     // Large point sizes for scaling by distance
     if (physFeatures.largePoints)
     {

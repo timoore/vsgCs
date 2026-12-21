@@ -317,7 +317,7 @@ CesiumGltfBuilder::attachTileData(Cesium3DTilesSelection::Tile& tile,
     return {tileStateCommand, node};
 }
 
-vsg::ref_ptr<vsg::ImageInfo> CesiumGltfBuilder::loadTexture(CesiumGltf::ImageAsset& image,
+vsg::ref_ptr<vsg::ImageInfo> CesiumGltfBuilder::loadTexture(CesiumImage::ImageAsset& image,
                                                             VkSamplerAddressMode addressX,
                                                             VkSamplerAddressMode addressY,
                                                             VkFilter minFilter,

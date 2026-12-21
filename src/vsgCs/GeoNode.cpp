@@ -34,6 +34,7 @@ SOFTWARE.
 
 #include <vsg/maths/transform.h>
 #include <vsg/state/ViewDependentState.h>
+#include <vsg/state/DefineMap.h>
 
 #include <map>
 
@@ -78,7 +79,7 @@ vsg::dvec3 GeoNode::getOrigin() const
 
 vsg::ref_ptr<vsg::StateGroup> vsgCs::createModelRoot(const vsg::ref_ptr<RuntimeEnvironment>& env)
 {
-    std::set<std::string> shaderDefines;
+    vsg::DefineMap shaderDefines;
     shaderDefines.insert("VSG_TWO_SIDED_LIGHTING");
     // Bind the lighting for the whole world
     auto defaultShaderSet = env->genv->shaderFactory->getShaderSet(MODEL, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);

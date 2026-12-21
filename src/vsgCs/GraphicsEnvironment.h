@@ -27,7 +27,8 @@ SOFTWARE.
 #include "vsgCs/Export.h"
 #include "ShaderFactory.h"
 
-#include <CesiumGltf/Ktx2TranscodeTargets.h>
+//#include <CesiumGltf/Ktx2TranscodeTargets.h>
+#include <CesiumImage/Ktx2TranscodeTargets.h>
 
 #include <vsg/app/CompileManager.h>
 #include <vsg/state/ImageInfo.h>
@@ -50,7 +51,7 @@ namespace vsgCs
         bool textureCompressionBC = false;
         bool textureCompressionPVRTC = false;
         bool depthClamp = false;
-        CesiumGltf::Ktx2TranscodeTargets ktx2TranscodeTargets;
+        CesiumImage::Ktx2TranscodeTargets ktx2TranscodeTargets;
         float pointSizeRange[2];
         PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT vkGetPhysicalDeviceCalibrateableTimeDomainsEXT
         = nullptr;
